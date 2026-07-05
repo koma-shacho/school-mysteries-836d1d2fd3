@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>岡崎北高校の七不思議</title>
+<style>
+  :root {
+    --ink: #e8e6df;
+    --ink-dim: #b9b6ac;
+    --accent: #b3372c;
+    --line-height: 1.9;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    color: var(--ink);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image: url("hallway-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  .bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    z-index: 0;
+    animation: flicker 7s infinite;
+  }
+
+  @keyframes flicker {
+    0%   { opacity: 0.25; }
+    3%   { opacity: 0.38; }
+    6%   { opacity: 0.2; }
+    9%   { opacity: 0.3; }
+    40%  { opacity: 0.25; }
+    43%  { opacity: 0.42; }
+    46%  { opacity: 0.25; }
+    70%  { opacity: 0.27; }
+    73%  { opacity: 0.15; }
+    76%  { opacity: 0.3; }
+    100% { opacity: 0.25; }
+  }
+
+  .flash-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(179,55,44,0.9) 0%, rgba(90,10,10,0.6) 45%, transparent 80%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.15s ease;
+  }
+
+  .flash-overlay.active {
+    opacity: 0.55;
+    transition: opacity 0.08s ease;
+  }
+
+  /* --- blood vignette around screen edges --- */
+  .blood-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(90, 5, 8, 0.55) 100%);
+    mix-blend-mode: multiply;
+  }
+
+  /* --- dripping blood --- */
+  .blood-drips {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .blood-drip {
+    position: absolute;
+    top: -40px;
+    width: 3px;
+    height: 0;
+    background: linear-gradient(to bottom, transparent, var(--accent) 15%, #7a0e0e 85%, transparent);
+    border-radius: 40%;
+    opacity: 0;
+    animation-name: drip-fall;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+  }
+
+  .blood-drip::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 6px;
+    height: 8px;
+    transform: translateX(-50%);
+    background: #7a0e0e;
+    border-radius: 50% 50% 60% 60%;
+    opacity: inherit;
+  }
+
+  @keyframes drip-fall {
+    0%   { height: 0; opacity: 0; }
+    8%   { opacity: 0.8; }
+    55%  { height: var(--drip-length, 160px); opacity: 0.8; }
+    75%  { height: var(--drip-length, 160px); opacity: 0.6; }
+    100% { height: var(--drip-length, 160px); opacity: 0; }
+  }
+
+  header.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  header.hero .hero-emblem {
+    width: clamp(64px, 12vw, 96px);
+    height: auto;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 0 14px rgba(0,0,0,0.9));
+    opacity: 0.92;
+  }
+
+  header.hero h1 {
+    font-size: clamp(1.7rem, 5.5vw, 2.8rem);
+    letter-spacing: 0.2em;
+    margin: 0 0 20px;
+    text-shadow: 0 0 20px rgba(0,0,0,0.9);
+  }
+
+  header.hero p {
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    font-size: 0.95rem;
+  }
+
+  .scroll-hint {
+    margin-top: 60px;
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+    opacity: 0.7;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(10px); opacity: 0.9; }
+  }
+
+  section.mystery {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 24px;
+  }
+
+  .mystery-inner {
+    max-width: 640px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+    padding: 36px 40px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    border-radius: 4px;
+  }
+
+  .mystery-inner.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mystery-number {
+    font-size: 2.6rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: 0 0 18px rgba(179, 55, 44, 0.6);
+  }
+
+  .mystery-title {
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    letter-spacing: 0.08em;
+    margin: 0 0 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(232, 230, 223, 0.25);
+  }
+
+  .mystery-body {
+    font-size: 1.05rem;
+    line-height: var(--line-height);
+    margin: 0 0 30px;
+  }
+
+  .mystery-details p {
+    font-size: 0.95rem;
+    line-height: var(--line-height);
+    margin: 0 0 22px;
+    color: var(--ink-dim);
+  }
+
+  .mystery-details .label {
+    color: var(--ink);
+    font-weight: bold;
+  }
+
+  /* --- Section 2: glitch effect on title --- */
+  #mystery-2 .mystery-title {
+    position: relative;
+  }
+
+  #mystery-2 .mystery-title.glitch {
+    animation: glitch-anim 0.35s linear;
+  }
+
+  #mystery-2 .mystery-title::before,
+  #mystery-2 .mystery-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: transparent;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  #mystery-2 .mystery-title.glitch::before {
+    color: #6ad4ff;
+    opacity: 0.8;
+    clip-path: inset(10% 0 60% 0);
+    animation: glitch-shift-1 0.35s linear;
+  }
+
+  #mystery-2 .mystery-title.glitch::after {
+    color: var(--accent);
+    opacity: 0.8;
+    clip-path: inset(55% 0 15% 0);
+    animation: glitch-shift-2 0.35s linear;
+  }
+
+  @keyframes glitch-shift-1 {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(-3px, 1px); }
+    40%  { transform: translate(3px, -1px); }
+    60%  { transform: translate(-2px, 0); }
+    80%  { transform: translate(2px, 1px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @keyframes glitch-shift-2 {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(3px, -1px); }
+    40%  { transform: translate(-3px, 1px); }
+    60%  { transform: translate(2px, 0); }
+    80%  { transform: translate(-2px, -1px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @keyframes glitch-anim {
+    0%, 100% { text-shadow: none; }
+    50% { text-shadow: 2px 0 #6ad4ff, -2px 0 var(--accent); }
+  }
+
+  /* --- Section 6: the screen itself starts to break --- */
+  #mystery-6 {
+    overflow: hidden;
+  }
+
+  .glitch-zone {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .glitch-scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(0, 0, 0, 0.28) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+  }
+
+  .glitch-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0;
+    mix-blend-mode: overlay;
+  }
+
+  .glitch-noise.burst {
+    animation: noise-burst 0.4s steps(2, end);
+  }
+
+  @keyframes noise-burst {
+    0%   { opacity: 0; }
+    20%  { opacity: 0.55; }
+    40%  { opacity: 0.12; }
+    60%  { opacity: 0.6; }
+    80%  { opacity: 0.1; }
+    100% { opacity: 0; }
+  }
+
+  .glitch-bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: rgba(232, 230, 223, 0.55);
+    opacity: 0;
+    mix-blend-mode: difference;
+  }
+
+  .glitch-bar.burst {
+    animation: bar-jump 0.35s steps(3, end);
+  }
+
+  @keyframes bar-jump {
+    0%   { opacity: 0; transform: translateX(0); }
+    20%  { opacity: 0.85; transform: translateX(-40px); }
+    40%  { opacity: 0; transform: translateX(25px); }
+    60%  { opacity: 0.6; transform: translateX(-18px); }
+    100% { opacity: 0; transform: translateX(0); }
+  }
+
+  /* --- figure approaching as you scroll --- */
+  .approach-figure {
+    position: fixed;
+    left: 77%;
+    top: 53%;
+    width: 14px;
+    z-index: 2;
+    opacity: 0.35;
+    pointer-events: none;
+    transform: translate(-50%, -100%) scale(1);
+    filter: blur(0.3px) drop-shadow(0 0 6px rgba(0,0,0,0.6));
+    will-change: transform, opacity;
+  }
+
+  /* --- typewriter cursor --- */
+  .typing::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    background: var(--ink-dim);
+    vertical-align: text-bottom;
+    margin-left: 2px;
+    animation: caret 0.9s steps(1) infinite;
+  }
+
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 80px 24px 120px;
+    color: var(--ink-dim);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 480px) {
+    .mystery-body, .mystery-details p { font-size: 0.92rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-overlay"></div>
+<div class="blood-vignette"></div>
+<div class="blood-drips" id="bloodDrips"></div>
+<div class="flash-overlay" id="flashOverlay"></div>
+<div class="approach-figure" id="approachFigure">
+  <svg viewBox="0 0 40 100" width="100%" height="100%">
+    <circle cx="20" cy="12" r="9" fill="#050403"/>
+    <path d="M10,24 C6,40 8,70 12,95 L16,95 L18,55 L22,55 L24,95 L28,95 C32,70 34,40 30,24 C26,18 14,18 10,24 Z" fill="#050403"/>
+  </svg>
+</div>
+
+<header class="hero">
+  <img class="hero-emblem" src="school-emblem.png" alt="岡崎北高等学校 校章">
+  <h1>岡崎北高校の七不思議</h1>
+  <p>— 語られてはいけない、七つの噂 —</p>
+  <div class="scroll-hint">スクロールして進む ↓</div>
+</header>
+
+<section class="mystery" id="mystery-1">
+  <div class="mystery-inner">
+    <div class="mystery-number">①</div>
+    <h2 class="mystery-title">裏生徒会</h2>
+    <p class="mystery-body">公開されていない裏生徒会がある。</p>
+    <div class="mystery-details">
+      <p><span class="label">出典：</span>卒業した先輩から聞いた話。裏生徒会には、正規の生徒会ではないメンバーが歴代数名記されていた。</p>
+      <p><span class="label">裏生徒会は何をしているの？：</span>ほとんどは判明していないが、見つかった（今は紛失している）ファイルの中に、その年の学校全体の経費が記されていたため、お金関係ではないかと考えられている。</p>
+      <p><span class="label">どうやって選ばれるの？：</span>事務の先生から三年ごとに選ばれる。名簿ファイルが三年ごとに更新されていたことから判明した。</p>
+      <p><span class="label">何人いるの？：</span>西暦何年のものかは先輩も覚えていなかったが、最大で六人、少なくとも四人は所属していたとされる。</p>
+    </div>
+  </div>
+</section>
+
+<section class="mystery" id="mystery-2">
+  <div class="mystery-inner">
+    <div class="mystery-number">②</div>
+    <h2 class="mystery-title" data-text="パソコン室の㊙ファイル">パソコン室の㊙ファイル</h2>
+    <p class="mystery-body">パソコン室のどこかにある一台のパソコンに、㊙ファイルがあると言われている。</p>
+    <div class="mystery-details">
+      <p><span class="label">詳細：</span>ファイルの中には複数のファイルが入っているが、一番下のファイルしか開けない仕様になっている。表示履歴には必ず「1日前の同じ時刻」が記録されている。開くと砂嵐と謎の赤文字が表示されるが、誰が何の意図で作ったのかは分かっていない。</p>
+    </div>
+  </div>
+</section>
+
+<section class="mystery" id="mystery-3">
+  <div class="mystery-inner">
+    <div class="mystery-number">③</div>
+    <h2 class="mystery-title">購買の裏メニュー</h2>
+    <p class="mystery-body">下校時の購買には裏メニューがあると言われている。</p>
+    <div class="mystery-details">
+      <p><span class="label">出典：</span>先生や卒業生の中には存在を知る人もいるが、誰も詳しく教えてくれない。</p>
+      <p><span class="label">どうやって注文するの？：</span>店員にある合言葉を言うと出してくれるらしい。</p>
+      <p><span class="label">何が出てくるの？：</span>注文して実際に何が出てくるかは誰も知らない。</p>
+    </div>
+  </div>
+</section>
+
+<section class="mystery" id="mystery-4">
+  <div class="mystery-inner">
+    <div class="mystery-number">④</div>
+    <h2 class="mystery-title">旧校舎へ続く西扉</h2>
+    <p class="mystery-body">特別校舎の西扉の先には、かつて旧校舎へ続く渡り廊下があったという。</p>
+    <div class="mystery-details">
+      <p><span class="label">出典：</span>昔、特別校舎の西扉の先には旧校舎へ続く渡り廊下があった。</p>
+      <p><span class="label">今はどうなってるの？：</span>建て替え工事で旧校舎は取り壊され、渡り廊下もなくなった。現在の西扉を開けても外に出るだけで危険なため、通行禁止になっている。</p>
+      <p><span class="label">不思議な現象は？：</span>ある時間に扉を開けると、なぜか取り壊されたはずの旧校舎につながっているという。また同じ時間に扉の前を通ると、鳴るはずのないチャイムが聞こえるとも言われている。</p>
+    </div>
+  </div>
+</section>
+
+<section class="mystery" id="mystery-5">
+  <div class="mystery-inner">
+    <div class="mystery-number">⑤</div>
+    <h2 class="mystery-title">松の木の下で告白→100%成功</h2>
+    <p class="mystery-body">サッカーグラウンド側の奥にある松の木の下で告白すると、必ず好きな人と結ばれるという。</p>
+    <div class="mystery-details">
+      <p><span class="label">条件は？：</span>放課後に告白すること。告白前に松の葉をポケットに入れておくこと。</p>
+    </div>
+  </div>
+</section>
+
+<section class="mystery" id="mystery-6">
+  <div class="glitch-zone" id="glitchZone6">
+    <div class="glitch-scanlines"></div>
+    <div class="glitch-noise" id="glitchNoise6"></div>
+    <div class="glitch-bar" id="glitchBar6a"></div>
+    <div class="glitch-bar" id="glitchBar6b"></div>
+  </div>
+  <div class="mystery-inner">
+    <div class="mystery-number">⑥</div>
+    <h2 class="mystery-title">ホルマリン漬け</h2>
+    <p class="mystery-body">生物室の倉庫の一番奥には、誰にも見せられることのないホルマリン漬けになった人の眼球と脳が保管されている。</p>
+    <div class="mystery-details">
+      <p><span class="label">どんな様子？：</span>今にも動き出しそうなほどきれいな形をしており、覗き込むとどこから見ても目が合うと言われている。隣に置かれた脳は細かいしわまではっきりと残っており、近付くと小さな心臓の鼓動のような脈拍が聞こえるという。</p>
+      <p><span class="label">出典：</span>これらの標本がいつ誰によって持ち込まれたかは記録にない。七不思議の中で最も謎に包まれていると言ってもいいだろう。</p>
+    </div>
+  </div>
+</section>
+
+<section class="mystery" id="mystery-7">
+  <div class="mystery-inner">
+    <div class="mystery-number">⑦</div>
+    <h2 class="mystery-title">取り壊された旧校舎</h2>
+    <p class="mystery-body">夜になると誰もいないはずの旧校舎の教室から、足音や笑い声が聞こえるなど怪奇現象が起きていたという。</p>
+    <div class="mystery-details">
+      <p><span class="label">原因は？：</span>原因は誰にも分からず、立ち入り禁止にしても現象は収まらなかった。</p>
+      <p><span class="label">今はどうなったの？：</span>学校側が校舎の取り壊しを命じ、現在の北高の新校舎が建てられた。怪奇現象が起きていた元の場所には現在図書室が建てられており、新校舎自体は別の場所に移動している。</p>
+    </div>
+  </div>
+</section>
+
+<footer>― 語り継がれる、七つの噂 ―</footer>
+
+<script>
+(function () {
+  var flashOverlay = document.getElementById('flashOverlay');
+  var glitchTitle = document.querySelector('#mystery-2 .mystery-title');
+  var glitchTimer = null;
+
+  var dripLayer = document.getElementById('bloodDrips');
+  var dripCount = 9;
+  for (var d = 0; d < dripCount; d++) {
+    var drip = document.createElement('div');
+    drip.className = 'blood-drip';
+    var left = Math.random() * 100;
+    var length = 80 + Math.random() * 160;
+    var duration = 6 + Math.random() * 8;
+    var delay = Math.random() * 12;
+    drip.style.left = left + 'vw';
+    drip.style.setProperty('--drip-length', length + 'px');
+    drip.style.animationDuration = duration + 's';
+    drip.style.animationDelay = delay + 's';
+    dripLayer.appendChild(drip);
+  }
+
+  function triggerGlitch() {
+    if (!glitchTitle) return;
+    glitchTitle.classList.remove('glitch');
+    void glitchTitle.offsetWidth;
+    glitchTitle.classList.add('glitch');
+  }
+
+  function scheduleGlitch() {
+    var delay = 3000 + Math.random() * 4000;
+    glitchTimer = setTimeout(function () {
+      triggerGlitch();
+      scheduleGlitch();
+    }, delay);
+  }
+
+  function typeParagraph(el, done) {
+    var text = el.textContent;
+    var chars = Array.from(text);
+    el.textContent = '';
+    el.classList.add('typing');
+    var i = 0;
+    var interval = setInterval(function () {
+      el.textContent += chars[i];
+      i++;
+      if (i >= chars.length) {
+        clearInterval(interval);
+        el.classList.remove('typing');
+        if (done) done();
+      }
+    }, 22);
+  }
+
+  function typeSection(section) {
+    var paragraphs = section.querySelectorAll('.mystery-details p');
+    var idx = 0;
+    function next() {
+      if (idx >= paragraphs.length) return;
+      var p = paragraphs[idx];
+      idx++;
+      setTimeout(function () {
+        typeParagraph(p, next);
+      }, 250);
+    }
+    next();
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var inner = entry.target;
+      if (inner.classList.contains('visible')) return;
+      inner.classList.add('visible');
+
+      var section = inner.closest('section.mystery');
+      typeSection(section);
+
+      if (section.id === 'mystery-2') {
+        triggerGlitch();
+        if (!glitchTimer) scheduleGlitch();
+      }
+
+      if (section.id === 'mystery-6') {
+        flashOverlay.classList.add('active');
+        setTimeout(function () {
+          flashOverlay.classList.remove('active');
+        }, 160);
+        triggerScreenGlitch();
+        if (!screenGlitchTimer) scheduleScreenGlitch();
+      }
+    });
+  }, { threshold: 0.35 });
+
+  document.querySelectorAll('.mystery-inner').forEach(function (el) {
+    observer.observe(el);
+  });
+
+  var glitchNoise6 = document.getElementById('glitchNoise6');
+  var glitchBar6a = document.getElementById('glitchBar6a');
+  var glitchBar6b = document.getElementById('glitchBar6b');
+  var screenGlitchTimer = null;
+
+  function burst(el) {
+    if (!el) return;
+    el.classList.remove('burst');
+    void el.offsetWidth;
+    el.classList.add('burst');
+  }
+
+  function triggerScreenGlitch() {
+    burst(glitchNoise6);
+    if (glitchBar6a) glitchBar6a.style.top = (10 + Math.random() * 30) + '%';
+    if (glitchBar6b) glitchBar6b.style.top = (55 + Math.random() * 30) + '%';
+    burst(glitchBar6a);
+    burst(glitchBar6b);
+  }
+
+  function scheduleScreenGlitch() {
+    var delay = 2500 + Math.random() * 4500;
+    screenGlitchTimer = setTimeout(function () {
+      triggerScreenGlitch();
+      scheduleScreenGlitch();
+    }, delay);
+  }
+
+  var approachFigure = document.getElementById('approachFigure');
+  if (approachFigure) {
+    var ticking = false;
+    function updateApproachFigure() {
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+      var scale = 1 + progress * 5.5;
+      var opacity = 0.35 + progress * 0.6;
+      approachFigure.style.transform = 'translate(-50%, -100%) scale(' + scale.toFixed(2) + ')';
+      approachFigure.style.opacity = opacity.toFixed(2);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        requestAnimationFrame(updateApproachFigure);
+        ticking = true;
+      }
+    });
+    updateApproachFigure();
+  }
+})();
+</script>
+
+</body>
+</html>
