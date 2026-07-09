@@ -26,12 +26,17 @@
   }
 
   body {
+    position: relative;
+  }
+
+  .bg-photo {
+    position: fixed;
+    inset: 0;
     background-image: url("hallway-bg.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
-    position: relative;
+    z-index: -1;
   }
 
   .bg-overlay {
@@ -129,6 +134,7 @@
     position: relative;
     z-index: 1;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -175,6 +181,7 @@
     position: relative;
     z-index: 1;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -232,17 +239,17 @@
     font-weight: bold;
   }
 
-  /* --- Section 2: glitch effect on title --- */
-  #mystery-2 .mystery-title {
+  /* --- パソコン室の㊙ファイル: glitch effect on title --- */
+  #mystery-7 .mystery-title {
     position: relative;
   }
 
-  #mystery-2 .mystery-title.glitch {
+  #mystery-7 .mystery-title.glitch {
     animation: glitch-anim 0.35s linear;
   }
 
-  #mystery-2 .mystery-title::before,
-  #mystery-2 .mystery-title::after {
+  #mystery-7 .mystery-title::before,
+  #mystery-7 .mystery-title::after {
     content: attr(data-text);
     position: absolute;
     left: 0;
@@ -253,14 +260,14 @@
     opacity: 0;
   }
 
-  #mystery-2 .mystery-title.glitch::before {
+  #mystery-7 .mystery-title.glitch::before {
     color: #6ad4ff;
     opacity: 0.8;
     clip-path: inset(10% 0 60% 0);
     animation: glitch-shift-1 0.35s linear;
   }
 
-  #mystery-2 .mystery-title.glitch::after {
+  #mystery-7 .mystery-title.glitch::after {
     color: var(--accent);
     opacity: 0.8;
     clip-path: inset(55% 0 15% 0);
@@ -290,8 +297,8 @@
     50% { text-shadow: 2px 0 #6ad4ff, -2px 0 var(--accent); }
   }
 
-  /* --- Section 6: the screen itself starts to break --- */
-  #mystery-6 {
+  /* --- ホルマリン漬け: the screen itself starts to break --- */
+  #mystery-2 {
     overflow: hidden;
   }
 
@@ -401,11 +408,14 @@
 
   @media (max-width: 480px) {
     .mystery-body, .mystery-details p { font-size: 0.92rem; }
+    .mystery-inner { padding: 26px 22px; }
+    header.hero .hero-emblem { margin-bottom: 18px; }
   }
 </style>
 </head>
 <body>
 
+<div class="bg-photo"></div>
 <div class="bg-overlay"></div>
 <div class="blood-vignette"></div>
 <div class="blood-drips" id="bloodDrips"></div>
@@ -439,12 +449,19 @@
 </section>
 
 <section class="mystery" id="mystery-2">
+  <div class="glitch-zone" id="glitchZone6">
+    <div class="glitch-scanlines"></div>
+    <div class="glitch-noise" id="glitchNoise6"></div>
+    <div class="glitch-bar" id="glitchBar6a"></div>
+    <div class="glitch-bar" id="glitchBar6b"></div>
+  </div>
   <div class="mystery-inner">
     <div class="mystery-number">②</div>
-    <h2 class="mystery-title" data-text="パソコン室の㊙ファイル">パソコン室の㊙ファイル</h2>
-    <p class="mystery-body">パソコン室のどこかにある一台のパソコンに、㊙ファイルがあると言われている。</p>
+    <h2 class="mystery-title">ホルマリン漬け</h2>
+    <p class="mystery-body">生物室の倉庫の一番奥には、誰にも見せられることのないホルマリン漬けになった人の眼球と脳が保管されている。</p>
     <div class="mystery-details">
-      <p><span class="label">詳細：</span>ファイルの中には複数のファイルが入っているが、一番下のファイルしか開けない仕様になっている。表示履歴には必ず「1日前の同じ時刻」が記録されている。開くと砂嵐と謎の赤文字が表示されるが、誰が何の意図で作ったのかは分かっていない。</p>
+      <p><span class="label">どんな様子？：</span>今にも動き出しそうなほどきれいな形をしており、覗き込むとどこから見ても目が合うと言われている。隣に置かれた脳は細かいしわまではっきりと残っており、近付くと小さな心臓の鼓動のような脈拍が聞こえるという。</p>
+      <p><span class="label">出典：</span>これらの標本がいつ誰によって持ち込まれたかは記録にない。七不思議の中で最も謎に包まれていると言ってもいいだろう。</p>
     </div>
   </div>
 </section>
@@ -452,12 +469,11 @@
 <section class="mystery" id="mystery-3">
   <div class="mystery-inner">
     <div class="mystery-number">③</div>
-    <h2 class="mystery-title">購買の裏メニュー</h2>
-    <p class="mystery-body">下校時の購買には裏メニューがあると言われている。</p>
+    <h2 class="mystery-title">取り壊された旧校舎</h2>
+    <p class="mystery-body">夜になると誰もいないはずの旧校舎の教室から、足音や笑い声が聞こえるなど怪奇現象が起きていたという。</p>
     <div class="mystery-details">
-      <p><span class="label">出典：</span>先生や卒業生の中には存在を知る人もいるが、誰も詳しく教えてくれない。</p>
-      <p><span class="label">どうやって注文するの？：</span>店員にある合言葉を言うと出してくれるらしい。</p>
-      <p><span class="label">何が出てくるの？：</span>注文して実際に何が出てくるかは誰も知らない。</p>
+      <p><span class="label">原因は？：</span>原因は誰にも分からず、立ち入り禁止にしても現象は収まらなかった。</p>
+      <p><span class="label">今はどうなったの？：</span>学校側が校舎の取り壊しを命じ、現在の北高の新校舎が建てられた。怪奇現象が起きていた元の場所には現在図書室が建てられており、新校舎自体は別の場所に移動している。</p>
     </div>
   </div>
 </section>
@@ -478,6 +494,19 @@
 <section class="mystery" id="mystery-5">
   <div class="mystery-inner">
     <div class="mystery-number">⑤</div>
+    <h2 class="mystery-title">購買の裏メニュー</h2>
+    <p class="mystery-body">下校時の購買には裏メニューがあると言われている。</p>
+    <div class="mystery-details">
+      <p><span class="label">出典：</span>先生や卒業生の中には存在を知る人もいるが、誰も詳しく教えてくれない。</p>
+      <p><span class="label">どうやって注文するの？：</span>店員にある合言葉を言うと出してくれるらしい。</p>
+      <p><span class="label">何が出てくるの？：</span>注文して実際に何が出てくるかは誰も知らない。</p>
+    </div>
+  </div>
+</section>
+
+<section class="mystery" id="mystery-6">
+  <div class="mystery-inner">
+    <div class="mystery-number">⑥</div>
     <h2 class="mystery-title">松の木の下で告白→100%成功</h2>
     <p class="mystery-body">サッカーグラウンド側の奥にある松の木の下で告白すると、必ず好きな人と結ばれるという。</p>
     <div class="mystery-details">
@@ -486,32 +515,13 @@
   </div>
 </section>
 
-<section class="mystery" id="mystery-6">
-  <div class="glitch-zone" id="glitchZone6">
-    <div class="glitch-scanlines"></div>
-    <div class="glitch-noise" id="glitchNoise6"></div>
-    <div class="glitch-bar" id="glitchBar6a"></div>
-    <div class="glitch-bar" id="glitchBar6b"></div>
-  </div>
-  <div class="mystery-inner">
-    <div class="mystery-number">⑥</div>
-    <h2 class="mystery-title">ホルマリン漬け</h2>
-    <p class="mystery-body">生物室の倉庫の一番奥には、誰にも見せられることのないホルマリン漬けになった人の眼球と脳が保管されている。</p>
-    <div class="mystery-details">
-      <p><span class="label">どんな様子？：</span>今にも動き出しそうなほどきれいな形をしており、覗き込むとどこから見ても目が合うと言われている。隣に置かれた脳は細かいしわまではっきりと残っており、近付くと小さな心臓の鼓動のような脈拍が聞こえるという。</p>
-      <p><span class="label">出典：</span>これらの標本がいつ誰によって持ち込まれたかは記録にない。七不思議の中で最も謎に包まれていると言ってもいいだろう。</p>
-    </div>
-  </div>
-</section>
-
 <section class="mystery" id="mystery-7">
   <div class="mystery-inner">
     <div class="mystery-number">⑦</div>
-    <h2 class="mystery-title">取り壊された旧校舎</h2>
-    <p class="mystery-body">夜になると誰もいないはずの旧校舎の教室から、足音や笑い声が聞こえるなど怪奇現象が起きていたという。</p>
+    <h2 class="mystery-title" data-text="パソコン室の㊙ファイル">パソコン室の㊙ファイル</h2>
+    <p class="mystery-body">パソコン室のどこかにある一台のパソコンに、㊙ファイルがあると言われている。</p>
     <div class="mystery-details">
-      <p><span class="label">原因は？：</span>原因は誰にも分からず、立ち入り禁止にしても現象は収まらなかった。</p>
-      <p><span class="label">今はどうなったの？：</span>学校側が校舎の取り壊しを命じ、現在の北高の新校舎が建てられた。怪奇現象が起きていた元の場所には現在図書室が建てられており、新校舎自体は別の場所に移動している。</p>
+      <p><span class="label">詳細：</span>ファイルの中には複数のファイルが入っているが、一番下のファイルしか開けない仕様になっている。表示履歴には必ず「1日前の同じ時刻」が記録されている。開くと砂嵐と謎の赤文字が表示されるが、誰が何の意図で作ったのかは分かっていない。</p>
     </div>
   </div>
 </section>
@@ -521,7 +531,7 @@
 <script>
 (function () {
   var flashOverlay = document.getElementById('flashOverlay');
-  var glitchTitle = document.querySelector('#mystery-2 .mystery-title');
+  var glitchTitle = document.querySelector('#mystery-7 .mystery-title');
   var glitchTimer = null;
 
   var dripLayer = document.getElementById('bloodDrips');
@@ -596,12 +606,12 @@
       var section = inner.closest('section.mystery');
       typeSection(section);
 
-      if (section.id === 'mystery-2') {
+      if (section.id === 'mystery-7') {
         triggerGlitch();
         if (!glitchTimer) scheduleGlitch();
       }
 
-      if (section.id === 'mystery-6') {
+      if (section.id === 'mystery-2') {
         flashOverlay.classList.add('active');
         setTimeout(function () {
           flashOverlay.classList.remove('active');
